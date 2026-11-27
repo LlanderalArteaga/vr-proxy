@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Proxy REST · Práctica 3.3</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f3f6fb; color: #172033; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+      main { box-sizing: border-box; width: min(100%, 42rem); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #dbe3ef; border-radius: 1rem; background: white; box-shadow: 0 1rem 3rem #17203312; }
+      h1 { margin-top: 0; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+      p { line-height: 1.65; }
+      code { padding: .15rem .4rem; border-radius: .3rem; background: #edf2fa; overflow-wrap: anywhere; }
+      a { color: #155eef; }
+      .note { padding: 1rem; border-left: .25rem solid #155eef; background: #f5f8ff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Proxy REST · Práctica 3.3</h1>
+      <p>Este proyecto reenvía las rutas <code>/api/*</code> a la API HTTPS de la práctica. No contiene credenciales ni acceso a la base de datos.</p>
+      <p class="note">El dashboard se conecta directamente al WebSocket seguro de EC2 en <code>wss://vr-practica33.duckdns.org/ws/monitor</code>. WebSockets no pasan por Vercel.</p>
+      <p>La documentación de la API está disponible en <a href="https://vr-practica33.duckdns.org/docs">Swagger</a>.</p>
+    </main>
+  </body>
+</html>

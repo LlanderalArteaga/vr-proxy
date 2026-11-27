@@ -17,3 +17,10 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Python checks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
