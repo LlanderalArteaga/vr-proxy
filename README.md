@@ -4,7 +4,7 @@ Este proyecto publica un proxy HTTPS en Vercel. Las rutas `/api/*` se reescriben
 
 El dashboard debe abrir el WebSocket directamente en `wss://vr-practica33.duckdns.org/ws/monitor`. No se configura ni se admite un rewrite `/ws/*` en Vercel.
 
-## Publicación manual
+## Referencia para futuras publicaciones
 
 1. En GitHub, crea un repositorio vacío llamado `vr-proxy` en tu cuenta. No agregues README, licencia ni `.gitignore` desde GitHub porque esos archivos ya están localmente.
 2. Abre una terminal en esta carpeta. Comprueba que no haya secretos antes de preparar el commit:
@@ -48,9 +48,9 @@ Desde `vr-proxy` ejecuta las comprobaciones sin dependencias de terceros:
 python -m unittest discover -s tests -v
 ```
 
-Estas pruebas validan el JSON y las reglas comprometidas; no pueden comprobar una publicación que todavía no existe.
+Estas pruebas validan el JSON y las reglas locales; no consultan ni modifican el deployment.
 
-## Verificación posterior a publicar
+## Verificación de cambios futuros en Vercel
 
 Ejecuta la prueba de solo lectura con PowerShell 7 o posterior. Usa el origen GitHub Pages exacto y la URL del deployment Vercel:
 
@@ -64,6 +64,8 @@ Para verificar también el reenvío de cuerpo JSON, método POST y Bearer sin au
 
 Si el preflight falla, confirma que `ALLOWED_ORIGINS` en EC2 contiene exactamente el origen Pages y que FastAPI está activo. Si el header CORS no coincide, no lo arregles con una regla Vercel: corrige CORS en el backend. Si aparece cache hit o falta `no-store`, detén las pruebas con tokens hasta revisar los response headers de Vercel y del origen.
 
-## Estado
+## Estado de producción confirmado
 
-La configuración y las pruebas locales están preparadas, pero este proyecto aún no está publicado en GitHub ni desplegado en Vercel. La prueba posterior a despliegue queda pendiente hasta que el propietario publique manualmente el proxy.
+El proxy está publicado en Vercel como <https://vr-proxy-five.vercel.app> y su repositorio informado es <https://github.com/LlanderalArteaga/vr-proxy>. El usuario confirmó llamadas REST con datos de RDS, preflight CORS de POST/PUT, GET, `Access-Control-Allow-Origin` del sitio Pages y encabezados `no-store`/`CDN-Cache-Control: no-store`. El WSS del dashboard y del aula va directamente a Nginx en EC2; Vercel no proxya WebSockets.
+
+El destino REST es `https://vr-practica33.duckdns.org`; el origen Pages autorizado es `https://llanderalarteaga.github.io`. No se guardan secretos de infraestructura en este repositorio. Los intentos #14 y #15 fueron evidencias de escritura/lectura de extremo a extremo realizadas por el usuario desde el aula; las instrucciones de prueba manual anteriores sirven para futuros cambios, no indican que el deployment actual siga pendiente.
